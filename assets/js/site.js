@@ -1,0 +1,50 @@
+// 스튜디오그라운드 — shared behaviour. Loaded with defer; no inline scripts (CSP script-src 'self').
+(() => {
+  'use strict';
+  const root = document.documentElement;
+
+  // Mobile menu
+  const burger = document.querySelector('.burger');
+  if (burger) {
+    const close = () => { root.classList.remove('nav-open'); burger.setAttribute('aria-expanded', 'false'); };
+    burger.addEventListener('click', () => {
+      const open = root.classList.toggle('nav-open');
+      burger.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.menu a').forEach((a) => a.addEventListener('click', close));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) close(); });
+  }
+
+  // Muted background films: autoplay unless the visitor prefers reduced motion,
+  // with a visible pause/play control.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('video[data-autoplay]').forEach((v) => {
+    const btn = document.querySelector(`[data-video="${v.id}"]`);
+    const sync = () => { if (btn) btn.textContent = v.paused ? '▶ 재생' : '❚❚ 일시정지'; };
+    // Optional loop window (seconds) so the film never opens on its blank first frames.
+    const a = parseFloat(v.dataset.start || '0'), b = parseFloat(v.dataset.end || '0');
+    if (a || b) {
+      const seek = () => { try { v.currentTime = a; } catch (e) { /* not seekable yet */ } };
+      if (v.readyState >= 1) seek(); else v.addEventListener('loadedmetadata', seek, { once: true });
+      v.addEventListener('timeupdate', () => { if ((b && v.currentTime >= b) || v.currentTime < a - 0.5) v.currentTime = a; });
+    }
+    // Reveal the film over its still only once real frames past the start point are playing.
+    v.addEventListener('timeupdate', () => { if (!v.paused && v.currentTime >= a) v.classList.add('is-live'); });
+    if (!still) v.play().catch(() => {});
+    v.addEventListener('play', sync);
+    v.addEventListener('pause', sync);
+    sync();
+    if (btn) btn.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+  });
+
+  // News filter chips
+  const chips = document.querySelectorAll('.chip[data-filter]');
+  chips.forEach((chip) => chip.addEventListener('click', () => {
+    const f = chip.dataset.filter;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    document.querySelectorAll('.rows [data-cat]').forEach((row) => {
+      row.hidden = f !== 'all' && row.dataset.cat !== f;
+    });
+  }));
+})();
