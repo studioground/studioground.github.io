@@ -384,3 +384,4 @@ ul { margin: 0; padding: 0; list-style: none; }
   .person h3 { font-size: 17px; } .person h3 small { display: block; margin: 2px 0 0; }
   .person-list { font-size: 12px; } .person-list--works { font-size: 11.5px; }
 }
+.person-poster:has(img) .pm-init, .person-poster:has(img) .pm-cap { display: none; }
