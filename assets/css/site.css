@@ -240,7 +240,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .sw-light { background: #e8e2d4; } .sw-seal { background: var(--seal); } .sw-sand { background: #d9d2c3; } .sw-ink { background: var(--ink); } .sw-navy { background: #2c3a4f; } .sw-umber { background: #3a3631; }
 
 /* ── people (lab) ─────────────────────── */
-.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: clamp(14px, 1.6vw, 20px); }
+.people { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line-ink); }
 .role { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: 1px; background: var(--ink); color: var(--on-ink); padding: 3px 8px; }
 
 /* ── about ────────────────────────────── */
@@ -355,28 +355,32 @@ ul { margin: 0; padding: 0; list-style: none; }
   .cal-date { grid-row: 1; height: auto; }
 }
 
-/* people card v2 */
-.person { display: grid; grid-template-columns: 150px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "poster head" "poster facts"; gap: 0 24px; background: var(--cream); color: var(--ink); border: 1px solid var(--line); padding: 20px; }
-.person-poster { grid-area: poster; position: relative; align-self: start; aspect-ratio: 2 / 3; background: #050505; overflow: hidden; display: grid; place-items: center; }
-.person-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pm-init { font-family: var(--serif); font-weight: 900; font-size: 48px; color: rgba(246, 243, 236, .16); }
-.pm-cap { position: absolute; left: 10px; right: 10px; bottom: 10px; font-family: var(--serif); font-size: 12px; line-height: 1.35; color: var(--on-ink-2); word-break: keep-all; }
-.person-head { grid-area: head; min-width: 0; }
-.person .eyebrow { color: var(--seal); }
-.person h3 { margin: 8px 0 18px; font-family: var(--serif); font-weight: 900; font-size: 28px; letter-spacing: -.03em; line-height: 1.2; }
-.person h3 small { margin-left: 8px; font-family: var(--sans); font-weight: 400; font-size: 12px; color: var(--muted); letter-spacing: 0; }
-.person-facts { grid-area: facts; align-self: start; padding-top: 14px; border-top: 1px solid var(--line); row-gap: 14px; }
-.person-facts dt { color: var(--muted); }
-.person-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; line-height: 1.55; word-break: keep-all; }
+/* people v3 — A24식 포스터 그리드 */
+.person { display: flex; flex-direction: column; padding: 24px 20px 40px; border-right: 1px solid var(--line-ink); border-bottom: 1px solid var(--line-ink); color: var(--on-ink); }
+.person:nth-child(4n) { border-right: 0; }
+.person-poster { position: relative; aspect-ratio: 2 / 3; background: #050505; overflow: hidden; display: grid; place-items: center; }
+.person-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease); }
+.person:hover .person-poster img { transform: scale(1.03); }
+.pm-init { font-family: var(--serif); font-weight: 900; font-size: 64px; color: rgba(246, 243, 236, .1); }
+.pm-cap { position: absolute; left: 12px; right: 12px; bottom: 12px; font-family: var(--serif); font-size: 13px; line-height: 1.35; color: var(--on-ink-2); word-break: keep-all; }
+.person-head { margin-top: 14px; }
+.person .eyebrow { font-size: 10px; color: var(--on-ink-2); }
+.person h3 { margin-top: 4px; font-family: var(--sans); font-weight: 500; font-size: 20px; letter-spacing: -.02em; line-height: 1.3; }
+.person h3 small { margin-left: 6px; font-weight: 400; font-size: 11px; color: var(--on-ink-2); letter-spacing: 0; }
+.person-facts { display: block; margin-top: 12px; }
+.person-facts dt { display: none; }
+.person-list { list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 1.55; word-break: keep-all; }
 .person-list li::before { content: none; }
-.person-list--works { display: block; font-size: 13.5px; color: var(--muted); }
+.person-facts dd:first-of-type .person-list li { color: var(--on-ink); }
+.person-list--works { margin-top: 8px; color: var(--on-ink-2); font-size: 12.5px; }
 .person-list--works li { display: inline; }
 .person-list--works li + li::before { content: " · "; }
-@media (max-width: 520px) {
-  .person { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto; grid-template-areas: "poster head" "facts facts"; gap: 0 16px; padding: 16px; }
-  .person-head { align-self: end; }
-  .pm-init { font-size: 34px; } .pm-cap { font-size: 11px; left: 7px; right: 7px; bottom: 7px; }
-  .person h3 { font-size: 24px; margin-bottom: 14px; }
-  .person-facts { display: block; margin-top: 16px; }
-  .person-facts dt { margin-top: 12px; } .person-facts dt:first-child { margin-top: 0; } .person-facts dd { margin-top: 4px; }
+@media (max-width: 1024px) { .people { grid-template-columns: repeat(3, minmax(0, 1fr)); } .person:nth-child(4n) { border-right: 1px solid var(--line-ink); } .person:nth-child(3n) { border-right: 0; } }
+@media (max-width: 720px) {
+  .people { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .person, .person:nth-child(3n), .person:nth-child(4n) { border-right: 1px solid var(--line-ink); padding: 16px 12px 28px; }
+  .person:nth-child(2n) { border-right: 0; }
+  .pm-init { font-size: 44px; } .pm-cap { font-size: 11.5px; left: 8px; right: 8px; bottom: 8px; }
+  .person h3 { font-size: 17px; } .person h3 small { display: block; margin: 2px 0 0; }
+  .person-list { font-size: 12px; } .person-list--works { font-size: 11.5px; }
 }
