@@ -247,7 +247,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .role { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: 1px; background: var(--ink); color: var(--on-ink); padding: 3px 8px; }
 .person h3 { margin-top: 12px; font-family: var(--serif); font-weight: 900; font-size: 24px; letter-spacing: -.03em; }
 .person h3 small { margin-left: 8px; font-family: var(--sans); font-weight: 400; font-size: 12px; color: var(--muted); letter-spacing: 0; }
-.person-bio { margin-top: 4px; font-size: 13px; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.person-bio { margin: 12px 0 14px; padding: 10px 0 10px 14px; border-left: 2px solid var(--seal); background: rgba(166,43,34,.04); list-style: none; display: grid; gap: 4px; font-size: 14px; font-weight: 500; color: var(--ink); word-break: keep-all; }
+.person-bio::before { content: "주요 이력"; font-family: var(--mono); font-size: 11px; letter-spacing: 1px; color: var(--seal); font-weight: 500; }
+.person-bio li::before { content: none; }
 .person-works { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13.5px; }
 .person-works li::before { content: none; }
 @media (max-width: 520px) { .person { grid-template-columns: 1fr; } .person-mark { aspect-ratio: 3 / 1; font-size: 36px; } }
