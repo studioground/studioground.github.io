@@ -402,3 +402,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   .pillar h3, .pillar p, .row-title, .lede, .sec-head > p { word-break: keep-all; }
 }
 .pillar-k { display: block; margin-top: 10px; font-family: var(--mono); font-size: 12px; letter-spacing: 2px; color: var(--on-ink-2); }
+
+.cover--poster { background: var(--ink); }
+.cover--poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
