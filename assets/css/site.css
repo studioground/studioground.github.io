@@ -298,3 +298,36 @@ ul { margin: 0; padding: 0; list-style: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 @media (max-width: 640px) { .work .cover { aspect-ratio: 16 / 9; } }
+
+/* ── watch: 괴이연구소 YouTube (click-to-play, no YouTube request until clicked) ── */
+.watch-grid { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+.watch-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.yt { margin: 0; }
+.yt-play { position: relative; display: block; overflow: hidden; background: #000; color: #fff; text-decoration: none; }
+.yt--wide .yt-play { aspect-ratio: 16 / 9; }
+.yt--tall .yt-play { aspect-ratio: 9 / 16; max-height: 420px; margin: 0 auto; }
+.yt-play img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s var(--ease), opacity .3s; }
+.yt-play:hover img { transform: scale(1.03); opacity: .85; }
+.yt-btn { position: absolute; left: 50%; top: 50%; width: 68px; height: 68px; margin: -34px 0 0 -34px; border-radius: 50%; background: rgba(166, 43, 34, .92); display: grid; place-items: center; font-size: 22px; padding-left: 4px; color: #fff; box-shadow: 0 6px 24px rgba(0, 0, 0, .45); transition: transform .3s var(--ease); }
+.yt-play:hover .yt-btn, .yt-play:focus-visible .yt-btn { transform: scale(1.08); }
+.yt iframe { display: block; width: 100%; height: 100%; border: 0; }
+.yt figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin-top: 12px; color: var(--on-ink-2); font-size: 14px; }
+.yt figcaption strong { color: var(--on-ink); font-family: var(--serif); font-size: 18px; }
+.yt figcaption .eyebrow { width: 100%; }
+.watch-about { border-top: 1px solid var(--line-ink); padding-top: 16px; color: var(--on-ink-2); font-size: 14px; }
+.watch-about dl { display: grid; grid-template-columns: 48px 1fr; gap: 4px 12px; margin: 12px 0 18px; }
+.watch-about dt { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+.watch-about dd { color: var(--on-ink); }
+@media (max-width: 960px) {
+  .watch-grid { grid-template-columns: minmax(0, 1fr); }
+  .watch-side { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 520px) { .watch-side { grid-template-columns: minmax(0, 1fr); } .yt--tall .yt-play { max-height: 480px; max-width: 270px; } }
+
+/* ── instagram embeds ── */
+.ig-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 24px); }
+.ig-grid iframe { width: 100%; height: 640px; border: 1px solid var(--line); background: #fff; }
+@media (max-width: 960px) {
+  .ig-grid { grid-template-columns: repeat(3, minmax(260px, 1fr)); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+  .ig-grid iframe { scroll-snap-align: start; height: 600px; }
+}

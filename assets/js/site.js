@@ -47,4 +47,19 @@
       row.hidden = f !== 'all' && row.dataset.cat !== f;
     });
   }));
+
+  // YouTube: no request to YouTube until the visitor presses play (privacy-enhanced domain).
+  document.querySelectorAll('a.yt-play[data-yt]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const box = document.createElement('div');
+    box.className = 'yt-play';
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.yt) + '?autoplay=1&rel=0&playsinline=1';
+    f.title = a.getAttribute('aria-label') || 'YouTube';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    box.appendChild(f);
+    a.replaceWith(box);
+    f.focus();
+  }));
 })();
