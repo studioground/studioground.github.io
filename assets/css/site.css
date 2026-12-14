@@ -421,5 +421,5 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 680px) { .channels .row-title { font-size: 16px; word-break: keep-all; overflow-wrap: anywhere; } .row-btn { padding: 8px 12px; font-size: 11px; } }
 
-/* 홈 서가 표지: 책 비율(세로 2:3에 가깝게) */
-.covers .cover { aspect-ratio: 5 / 7; }
+/* 홈 서가 표지: 포스터 비율 2:3 */
+.covers .cover { aspect-ratio: 2 / 3; }
