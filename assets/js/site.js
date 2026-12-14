@@ -63,3 +63,12 @@
     f.focus();
   }));
 })();
+
+// 모바일 메뉴 바: 현재 페이지 메뉴가 보이도록 가로 위치를 맞춘다
+(() => {
+  const cur = document.querySelector('.menu a[aria-current="page"]');
+  const bar = document.querySelector('.menu');
+  if (cur && bar && bar.scrollWidth > bar.clientWidth) {
+    bar.scrollLeft = Math.max(0, cur.offsetLeft - bar.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2);
+  }
+})();
