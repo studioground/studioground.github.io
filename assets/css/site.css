@@ -363,3 +363,20 @@ ul { margin: 0; padding: 0; list-style: none; }
   .cal-date, .cal-cat, .cal-item strong, .cal-note { grid-column: 2; }
   .cal-date { grid-row: 1; height: auto; }
 }
+
+/* 모바일 상단 메뉴 바: 햄버거 대신 가로로 넘기는 메뉴를 항상 보여 준다 */
+@media (max-width: 960px) {
+  :root { --head-row: 56px; --nav-row: 44px; }
+  html { scroll-padding-top: calc(var(--head-row) + var(--nav-row) + 16px); }
+  .burger { display: none; }
+  .site-head .wrap { height: auto; flex-wrap: wrap; gap: 0; }
+  .brand { height: var(--head-row); display: flex; align-items: center; }
+  .brand img { height: 32px; }
+  .head-cta { display: block; margin-left: auto; font-size: 11px; padding: 7px 13px; }
+  .menu { display: flex; order: 3; flex: 0 0 calc(100% + 2 * var(--pad)); height: var(--nav-row); margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); gap: 22px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--line); -webkit-overflow-scrolling: touch; }
+  .menu::-webkit-scrollbar { display: none; }
+  .menu a { flex: none; white-space: nowrap; font-size: 14px; padding: 11px 0 9px; }
+  .menu a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--seal); }
+  .menu::after { content: ""; flex: 0 0 4px; }
+  .hero { min-height: clamp(520px, calc(100svh - var(--head-row) - var(--nav-row)), 860px); }
+}
