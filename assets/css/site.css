@@ -380,3 +380,15 @@ ul { margin: 0; padding: 0; list-style: none; }
   .menu::after { content: ""; flex: 0 0 4px; }
   .hero { min-height: clamp(520px, calc(100svh - var(--head-row) - var(--nav-row)), 860px); }
 }
+
+/* 언어 전환 KO · EN */
+.lang { flex: none; display: flex; align-items: center; gap: 2px; font-family: var(--mono); font-size: 11px; letter-spacing: .5px; margin-right: -16px; }
+.lang a { text-decoration: none; padding: 6px 6px; color: var(--muted); }
+.lang a + a::before { content: "·"; margin-right: 8px; color: var(--line); }
+.lang a[aria-current] { color: var(--ink); font-weight: 500; }
+.lang a:hover { color: var(--seal); }
+.lang-en .hero-title { word-break: normal; }
+@media (max-width: 960px) {
+  .lang { margin: 0 8px 0 auto; }
+  .lang ~ .head-cta { margin-left: 0; }
+}
