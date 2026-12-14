@@ -405,3 +405,17 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 .cover--poster { background: var(--ink); }
 .cover--poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+
+/* 눌러야 하는 링크는 버튼처럼 보이게 */
+.more { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 1px solid currentColor; border-radius: 999px; line-height: 1; transition: background .2s, color .2s; }
+.sec--white .more:hover, .sec:not(.ink) .more:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ink .more:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.channels .row > a { grid-template-columns: 200px minmax(0, 1fr) auto; }
+.row-btn { justify-self: end; font-family: var(--mono); font-size: 12px; letter-spacing: .5px; padding: 9px 16px; border: 1px solid var(--ink); border-radius: 999px; white-space: nowrap; transition: background .2s, color .2s; }
+.row-btn--solid { background: var(--ink); color: var(--paper); }
+.channels .row > a:hover .row-btn { background: var(--seal); border-color: var(--seal); color: #fff; }
+@media (max-width: 680px) {
+  .channels .row > a { grid-template-columns: minmax(0, 1fr) auto; row-gap: 6px; align-items: center; }
+  .channels .row-btn { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 680px) { .channels .row-title { font-size: 16px; word-break: keep-all; overflow-wrap: anywhere; } .row-btn { padding: 8px 12px; font-size: 11px; } }
