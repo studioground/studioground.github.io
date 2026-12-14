@@ -338,3 +338,28 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* hidden features (enable later by removing [hidden]) */
 [data-feature="subscribe"][hidden] { display: none !important; }
+
+/* 일정 캘린더 */
+.cal-line { list-style: none; margin: 0; padding: 0 0 8px; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; position: relative; }
+.cal-item { scroll-snap-align: start; position: relative; padding: 0 20px 0 0; display: flex; flex-direction: column; gap: 6px; }
+.cal-item::before { content: ""; position: absolute; left: 0; right: 0; top: 33px; height: 1.5px; background: var(--ink); }
+.cal-item.is-next::before { background: none; border-top: 1.5px dashed var(--ink); height: 0; }
+.cal-date { font-family: var(--mono); font-size: 12px; letter-spacing: .6px; color: var(--muted); height: 20px; }
+.cal-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 1.5px solid var(--ink); position: relative; z-index: 1; margin: 0 0 14px; }
+.is-now .cal-dot { background: var(--seal); border-color: var(--seal); box-shadow: 0 0 0 6px rgba(166,43,34,.15); }
+.is-now .cal-date { color: var(--seal); font-weight: 500; }
+.is-next .cal-dot { background: var(--cream); }
+.cal-cat { font-size: 12px; color: var(--muted); }
+.cal-item strong { font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+.cal-note { font-size: 13px; color: var(--muted); word-break: keep-all; }
+@media (max-width: 720px) {
+  .cal-line { display: block; overflow: visible; }
+  .cal-item { display: grid; grid-template-columns: 22px 1fr; column-gap: 14px; row-gap: 2px; padding: 0 0 22px; }
+  .cal-item::before { left: 6px; right: auto; top: 4px; bottom: 0; width: 1.5px; height: auto; }
+  .cal-item.is-now::before { background: none; border-left: 1.5px dashed var(--ink); width: 0; }
+  .cal-item:last-child { padding-bottom: 0; }
+  .cal-item:last-child::before { display: none; }
+  .cal-dot { grid-column: 1; grid-row: 1; margin: 2px 0 0; }
+  .cal-date, .cal-cat, .cal-item strong, .cal-note { grid-column: 2; }
+  .cal-date { grid-row: 1; height: auto; }
+}
