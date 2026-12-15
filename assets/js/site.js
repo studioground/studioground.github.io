@@ -21,7 +21,8 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('video[data-autoplay]').forEach((v) => {
     const btn = document.querySelector(`[data-video="${v.id}"]`);
-    const sync = () => { if (btn) btn.textContent = document.documentElement.lang === 'en' ? (v.paused ? '▶ Play' : '❚❚ Pause') : (v.paused ? '▶ 재생' : '❚❚ 일시정지'); };
+    const L = document.documentElement.lang;
+    const sync = () => { if (btn) btn.textContent = L === 'en' ? (v.paused ? '▶ Play' : '❚❚ Pause') : L === 'ja' ? (v.paused ? '▶ 再生' : '❚❚ 一時停止') : (v.paused ? '▶ 재생' : '❚❚ 일시정지'); };
     // Optional loop window (seconds) so the film never opens on its blank first frames.
     const a = parseFloat(v.dataset.start || '0'), b = parseFloat(v.dataset.end || '0');
     if (a || b) {
