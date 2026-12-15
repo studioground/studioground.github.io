@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src https://api.github.com https://noembed.com; object-src 'none'; frame-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>운영자 — 스튜디오그라운드</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="assets/css/admin.css">
+<script src="assets/js/admin.js" defer></script>
+</head>
+<body>
+<main class="adm">
+  <header class="adm-head">
+    <img src="assets/logo-ink.png" alt="스튜디오그라운드" width="111" height="38">
+    <p class="adm-tag">운영자 · 링크 등록</p>
+  </header>
+
+  <section class="box" id="token-box">
+    <h2>1. 연결</h2>
+    <p class="hint">GitHub 열쇠(토큰)는 이 브라우저에만 저장되고, 사이트에는 올라가지 않습니다.</p>
+    <div class="row">
+      <input id="token" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub 토큰">
+      <button id="token-save" type="button">저장하고 확인</button>
+      <button id="token-clear" type="button" class="ghost">지우기</button>
+    </div>
+    <p id="token-state" class="state" role="status"></p>
+  </section>
+
+  <section class="box">
+    <h2>2. 링크 넣기</h2>
+    <div id="drop" class="drop" tabindex="0">
+      <p><b>기사·유튜브 링크를 여기에 끌어다 놓거나 붙여 넣으세요</b></p>
+      <p class="hint">휴대폰은 아래 칸에 붙여 넣으면 됩니다.</p>
+      <input id="url" type="url" placeholder="https://" aria-label="링크">
+    </div>
+    <p id="kind" class="state" role="status"></p>
+  </section>
+
+  <section class="box" id="article-box" hidden>
+    <h2>3. 소식으로 올리기</h2>
+    <div class="grid">
+      <label>날짜<input id="a-date" placeholder="2026.12"></label>
+      <label>분류
+        <select id="a-cat">
+          <option value="production|보도">보도</option>
+          <option value="production|제작">제작</option>
+          <option value="work|작품">작품</option>
+          <option value="work|IP 런칭">IP 런칭</option>
+          <option value="notice|공지">공지</option>
+        </select>
+      </label>
+      <label class="wide">제목<input id="a-title" placeholder="기사 제목 또는 소식 한 줄"></label>
+      <label class="wide">설명<input id="a-sub" placeholder="한두 문장. 끝에 출처가 자동으로 붙습니다."></label>
+      <label>출처<input id="a-src" placeholder="씨네진"></label>
+      <label class="check"><input id="a-home" type="checkbox" checked> 홈 화면 소식에도 올리기</label>
+    </div>
+    <div class="preview"><p class="hint">미리보기</p><ul class="rows" id="a-preview"></ul></div>
+    <button id="a-publish" type="button" class="solid">사이트에 올리기</button>
+  </section>
+
+  <section class="box" id="yt-box" hidden>
+    <h2>3. 유튜브 영상 올리기</h2>
+    <div class="yt-prev"><img id="y-thumb" alt="" width="320" height="180"></div>
+    <div class="grid">
+      <label class="wide">어디에
+        <select id="y-where">
+          <option value="main">홈 「지금 상영 중」 큰 영상 바꾸기</option>
+          <option value="short">홈 쇼츠 칸 바꾸기</option>
+          <option value="news">소식에만 올리기</option>
+        </select>
+      </label>
+      <label>위 작은 글씨<input id="y-eyebrow" placeholder="CASE 002 · 단편 공포영화"></label>
+      <label>제목<input id="y-title" placeholder="〈작품명〉"></label>
+      <label class="wide">아래 줄<input id="y-line" placeholder="감독 ○○○ · 출연 ○○○"></label>
+      <label>영문 제목 (선택)<input id="y-title-en" placeholder="비우면 한글 제목"></label>
+      <label>일문 제목 (선택)<input id="y-title-ja" placeholder="비우면 한글 제목"></label>
+      <label class="check"><input id="y-news" type="checkbox" checked> 소식에도 올리기</label>
+    </div>
+    <button id="y-publish" type="button" class="solid">사이트에 올리기</button>
+  </section>
+
+  <section class="box">
+    <h2>기록</h2>
+    <ol id="log" class="log"></ol>
+    <p class="hint">올린 뒤 실제 사이트에 보이기까지 1~2분 걸립니다. 잘못 올렸다면 GitHub 기록에서 되돌릴 수 있습니다.</p>
+  </section>
+</main>
+</body>
+</html>

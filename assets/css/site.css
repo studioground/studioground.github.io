@@ -423,3 +423,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* 홈 서가 표지: 포스터 비율 2:3 */
 .covers .cover { aspect-ratio: 2 / 3; }
+
+/* 일본어판 서체 */
+.lang-ja { --serif: 'Noto Serif JP', 'Noto Serif KR', serif; --sans: 'Noto Sans JP', 'Noto Sans KR', sans-serif; word-break: normal; line-break: strict; }
+.lang-ja .hero-title, .lang-ja .h1, .lang-ja .h2 { letter-spacing: -.01em; }
+.lang-ja .cal-item strong, .lang-ja .h1, .lang-ja .h2, .lang-ja h3, .lang-ja .row-title { overflow-wrap: anywhere; }
