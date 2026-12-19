@@ -428,3 +428,36 @@ ul { margin: 0; padding: 0; list-style: none; }
 .lang-ja { --serif: 'Noto Serif JP', 'Noto Serif KR', serif; --sans: 'Noto Sans JP', 'Noto Sans KR', sans-serif; word-break: normal; line-break: strict; }
 .lang-ja .hero-title, .lang-ja .h1, .lang-ja .h2 { letter-spacing: -.01em; }
 .lang-ja .cal-item strong, .lang-ja .h1, .lang-ja .h2, .lang-ja h3, .lang-ja .row-title { overflow-wrap: anywhere; }
+
+/* ── 생성 이미지 팩 (2026-12-19): 작품 표지·회사 분위기 컷·소식 머리 배경 ── */
+.cover--art { background: var(--ink); color: var(--on-ink); }
+.cover--art img.cover-art, .detail-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover--art::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(23, 24, 28, .55) 0%, rgba(23, 24, 28, 0) 22%, rgba(23, 24, 28, 0) 50%, rgba(23, 24, 28, .88) 100%); }
+.cover--art .cover-kind, .cover--art .cover-title { z-index: 1; color: var(--on-ink); text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
+.cover--art .cover-kind { opacity: .9; }
+.cover:hover.cover--art { color: var(--on-ink); }
+img[src*="work-inspiration"] { object-position: 50% 40%; }
+img[src*="work-could-happen"] { object-position: 62% 40%; }
+img[src*="work-bodyguard"] { object-position: 45% 25%; }
+img[src*="work-guleguele"] { object-position: 50% 45%; }
+/* 라인업 상세는 옆 본문에 제목이 있어 이미지 위 제목은 숨긴다 */
+.detail-media.cover--art::after, .detail-media.cover--art .cover-kind, .detail-media.cover--art .cover-title { display: none; }
+
+.mood-head { position: relative; overflow: hidden; border-radius: 4px; aspect-ratio: 16 / 7; min-height: 320px; display: flex; align-items: flex-end; margin-bottom: clamp(28px, 4vw, 48px); background: var(--ink); }
+.mood-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.mood-head::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23, 24, 28, .92) 0%, rgba(23, 24, 28, .7) 40%, rgba(23, 24, 28, 0) 75%); }
+.mood-text { position: relative; z-index: 1; padding: clamp(24px, 4vw, 48px); }
+.mood-text .h1 { margin-top: 12px; text-shadow: 0 2px 18px rgba(0, 0, 0, .5); }
+@media (max-width: 640px) {
+  .mood-head { aspect-ratio: 4 / 5; min-height: 0; }
+  .mood-img { object-position: 72% 50%; }
+  .mood-head::after { background: linear-gradient(to top, rgba(23, 24, 28, .95) 0%, rgba(23, 24, 28, .6) 45%, rgba(23, 24, 28, .1) 100%); }
+}
+
+.page-band { position: relative; overflow: hidden; }
+.page-band-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 80% 50%; }
+.page-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(23, 24, 28, .6) 0%, rgba(23, 24, 28, 0) 60%); }
+.page-band .wrap { position: relative; z-index: 1; }
+.page-band .page-head { padding-bottom: clamp(48px, 6vw, 80px); }
+.page-band + .sec--tight { padding-top: clamp(32px, 4vw, 48px); }
