@@ -55,7 +55,10 @@
     const box = document.createElement('div');
     box.className = 'yt-play';
     const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.yt) + '?autoplay=1&rel=0&playsinline=1';
+    // 영어·일본어 페이지에서는 그 언어 자막을 켜서 연다 (유튜브에 해당 언어 자막 트랙이 있어야 함)
+    const lang = (document.documentElement.lang || 'ko').slice(0, 2);
+    const cc = lang === 'ko' ? '' : '&hl=' + lang + '&cc_lang_pref=' + lang + '&cc_load_policy=1';
+    f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(a.dataset.yt) + '?autoplay=1&rel=0&playsinline=1' + cc;
     f.title = a.getAttribute('aria-label') || 'YouTube';
     f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     f.allowFullscreen = true;
