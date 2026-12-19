@@ -1,0 +1,82 @@
+{
+  "assets": [
+    {
+      "file": "work-inspiration.webp",
+      "title": "영감",
+      "usage": "〈영감〉 영화 표지 · 라인업, 프로젝트, 홈 작품 카드",
+      "width": 1200,
+      "height": 1800,
+      "size_bytes": 413630,
+      "prompt": "Use case: stylized-concept. Create a vertical 2:3 original, title-free editorial cover for a webtoon-to-film project. A near-black, ink-saturated hanji field. In the middle-high portion, an unexpected hairline of ivory light opens within a dense, asymmetrical plume of carbon ink spreading through water and staining the fibers. The plume has the force and fresh irregularity of a single arresting brush gesture, its central form immediately legible at thumbnail scale. Layer dark soft gray at the edges and make the lower quarter a mostly even charcoal field suitable for HTML title placement. Almost monochromatic, only one extremely small cinnabar speck at the edge of the light. Abstract and cinematic, no human figures and no existing webtoon artwork. Use a coherent Korean ink-on-hanji editorial art direction: sumi ink #17181c and warm fiber paper #f4f3f0 dominate, with only a tiny mineral cinnabar #a62b22 accent if specified. Visible authentic ink absorption, dry-brush edges and tonal gradation. Full-bleed single still image, sophisticated art-house print finish, no framing device. Absolutely no typography, glyphs, seals, signatures, titles, marks, brand logos, watermarks, real people or recognizable faces, theatrical stage, curtains or spotlights.",
+      "model": "OpenAI ImageGen (Codex 내장, 세부 모델 ID 미제공)",
+      "license_note": "스튜디오그라운드 홈페이지용으로 새로 생성한 AI 이미지. 생성에 외부 이미지나 원작 삽화를 사용하지 않았습니다. 출력물 이용은 적용되는 OpenAI 약관을 따릅니다.",
+      "terms_url": "https://openai.com/policies/terms-of-use/#content"
+    },
+    {
+      "file": "work-could-happen.webp",
+      "title": "우리에게도 일어날 수 있는 일",
+      "usage": "〈우리에게도 일어날 수 있는 일〉 장편 극영화 표지 · 라인업, 프로젝트, 홈 작품 카드",
+      "width": 1200,
+      "height": 1800,
+      "size_bytes": 487760,
+      "prompt": "Use case: stylized-concept. Create a vertical 2:3 original, title-free editorial cover for a Korean feature-film development project, an image of the everyday brushing up against uncertainty. A modest unoccupied apartment landing rendered in restrained Korean ink wash on ivory fiber paper. A dark front door, slightly ajar, high in the composition, sends a thin blade of charcoal shadow across the plain floor. Two small ordinary shoes set just off parallel near the sill suggest everyday life. View down the familiar corridor, quiet architectural lines, low-key tension and no horror imagery. The main graphic silhouette sits above the midpoint. Lower quarter is quiet, even warm paper for a long title set later in HTML. Warm off-white dominates, soft grays, with one very small cinnabar point in the door hardware if natural. No people. Use a coherent Korean ink-on-hanji editorial art direction: sumi ink #17181c and warm fiber paper #f4f3f0 dominate, with only a tiny mineral cinnabar #a62b22 accent if specified. Visible authentic ink absorption, dry-brush edges and tonal gradation. Full-bleed single still image, sophisticated art-house print finish, no framing device. Absolutely no typography, glyphs, seals, signatures, titles, marks, brand logos, watermarks, real people or recognizable faces, theatrical stage, curtains or spotlights.",
+      "model": "OpenAI ImageGen (Codex 내장, 세부 모델 ID 미제공)",
+      "license_note": "스튜디오그라운드 홈페이지용으로 새로 생성한 AI 이미지. 생성에 외부 이미지나 원작 삽화를 사용하지 않았습니다. 출력물 이용은 적용되는 OpenAI 약관을 따릅니다.",
+      "terms_url": "https://openai.com/policies/terms-of-use/#content"
+    },
+    {
+      "file": "work-bodyguard.webp",
+      "title": "최애의 경호",
+      "usage": "〈최애의 경호〉 숏폼 드라마 표지 · 프로젝트, 홈 작품 카드",
+      "width": 1200,
+      "height": 1800,
+      "size_bytes": 472488,
+      "prompt": "Use case: illustration-story. Create a vertical 2:3 original, title-free cover for a Korean short-form drama. A pair of invented anonymous adult figures seen entirely from the back in a narrow rainy city passage, illustrated as tactile ink-wash silhouettes. The near taller figure in a dark clean-cut coat holds one simple black umbrella over the second slightly shorter figure, with both upper bodies reading immediately as a single protective gesture. No face is visible from any angle. Crisp umbrella arc, sparing diagonal brush lines for rain, sharply observed gray pavement. Focused and protective, with restrained urban energy. Stage the umbrella and shoulders at upper-middle, taper the bottom quarter into simple dark ink space to receive HTML lettering. A small distant reflected red light, and no other hue. No crowds, weapon, signage, uniforms or brand details. Use a coherent Korean ink-on-hanji editorial art direction: sumi ink #17181c and warm fiber paper #f4f3f0 dominate, with only a tiny mineral cinnabar #a62b22 accent if specified. Visible authentic ink absorption, dry-brush edges and tonal gradation. Full-bleed single still image, sophisticated art-house print finish, no framing device. Absolutely no typography, glyphs, seals, signatures, titles, marks, brand logos, watermarks, real people or recognizable faces, theatrical stage, curtains or spotlights.",
+      "model": "OpenAI ImageGen (Codex 내장, 세부 모델 ID 미제공)",
+      "license_note": "스튜디오그라운드 홈페이지용으로 새로 생성한 AI 이미지. 생성에 외부 이미지나 원작 삽화를 사용하지 않았습니다. 출력물 이용은 적용되는 OpenAI 약관을 따릅니다.",
+      "terms_url": "https://openai.com/policies/terms-of-use/#content"
+    },
+    {
+      "file": "work-guleguele.webp",
+      "title": "귤레귤레",
+      "usage": "〈귤레귤레〉 영화 표지 · 홈 작품 카드",
+      "width": 1200,
+      "height": 1800,
+      "size_bytes": 359898,
+      "prompt": "Use case: illustration-story. Create a vertical 2:3 title-free Korean independent film cover. The texture of Cappadocia at dawn, with characteristic tapering tuff rock chimneys and fine folds in the landscape, rendered through broad soft ink wash and a few dry-brush strokes. Above a low hazy horizon, two separate, small, recognizably hot-air balloon silhouettes drift away from one another in loose negative space, one graphite gray and the other muted graphite with one pinprick cinnabar patch. A bittersweet goodbye expressed through distance and quieter air. Keep a pale empty upper quarter and the bottom fifth suitable for an eventual HTML title, with an iconic landscape read even at a tiny thumbnail. No people. Use a coherent Korean ink-on-hanji editorial art direction: sumi ink #17181c and warm fiber paper #f4f3f0 dominate, with only a tiny mineral cinnabar #a62b22 accent if specified. Visible authentic ink absorption, dry-brush edges and tonal gradation. Full-bleed single still image, sophisticated art-house print finish, no framing device. Absolutely no typography, glyphs, seals, signatures, titles, marks, brand logos, watermarks, real people or recognizable faces, theatrical stage, curtains or spotlights.",
+      "model": "OpenAI ImageGen (Codex 내장, 세부 모델 ID 미제공)",
+      "license_note": "스튜디오그라운드 홈페이지용으로 새로 생성한 AI 이미지. 생성에 외부 이미지나 원작 삽화를 사용하지 않았습니다. 출력물 이용은 적용되는 OpenAI 약관을 따릅니다.",
+      "terms_url": "https://openai.com/policies/terms-of-use/#content",
+      "refinement_prompt": "Edit the supplied Korean ink-and-hanji Cappadocia film cover with one targeted color change. Shift all paper, haze, land and sky to nearly neutral grayscale. Treat the clear paper as off-white #f4f3f0 and the deepest ink as #17181c, with a broad range of gray tones in between. Remove the peach-colored dawn wash and beige/sepia tint throughout, including along the horizon. The sunrise disc can remain as a quiet ivory highlight. Retain a very small #a62b22 cinnabar accent only on the right-hand hot-air balloon. Preserve the 2:3 composition, exactly two balloons, rock formations, thumb-sized readability, lower and upper negative space, tactile paper and ink wash. Preserve the entirely text-free, logo-free, face-free image.",
+      "concept_reference": {
+        "title": "제26회 전주국제영화제 〈귤레귤레〉 작품 소개",
+        "url": "https://26kor.jeonjufest.kr/db/movieView.asp?idx=A7E64B15E08746E29&listGubun=MOVIELIST&reUrl=%2Fdb%2FsectionList.asp%3FFS_IDX%3D33D948FC5BFA4895B%26SS_IDX%3D%26sectionList%3D%2523%2523&sEP_NUM=26&sText=&sType=",
+        "usage": "카파도키아 배경을 확인하는 데 소개 글을 참고했습니다."
+      }
+    },
+    {
+      "file": "about-studio.webp",
+      "title": "스튜디오그라운드",
+      "usage": "회사 페이지 상단 분위기 컷",
+      "width": 2400,
+      "height": 1350,
+      "size_bytes": 422128,
+      "prompt": "Use case: stylized-concept. Create a horizontal 16:9 editorial mood image for a Korean film and story development studio’s About page. An unoccupied writer's worktable seen from slightly above at a shallow angle. On the right two-thirds sit a few loosely layered entirely blank sheets of warm hanji, a handmade low dark inkstone and a single slender calligraphy brush resting diagonally. Matte charcoal table extends left as calm breathing room. A soft window light from the upper right brings out uneven torn paper edges and weighted shadows. One almost imperceptible deep red thread tucked into the paper stack. Refined tactile monochrome still life, balanced dark and paper tones, gently cinematic with a real sense of material. All pages completely blank. No people. Use a coherent Korean ink-on-hanji editorial art direction: sumi ink #17181c and warm fiber paper #f4f3f0 dominate, with only a tiny mineral cinnabar #a62b22 accent if specified. Visible authentic ink absorption, dry-brush edges and tonal gradation. Full-bleed single still image, sophisticated art-house print finish, no framing device. Absolutely no typography, glyphs, seals, signatures, titles, marks, brand logos, watermarks, real people or recognizable faces, theatrical stage, curtains or spotlights.",
+      "model": "OpenAI ImageGen (Codex 내장, 세부 모델 ID 미제공)",
+      "license_note": "스튜디오그라운드 홈페이지용으로 새로 생성한 AI 이미지. 생성에 외부 이미지나 원작 삽화를 사용하지 않았습니다. 출력물 이용은 적용되는 OpenAI 약관을 따릅니다.",
+      "terms_url": "https://openai.com/policies/terms-of-use/#content"
+    },
+    {
+      "file": "notes-header.webp",
+      "title": "소식 · 제작기",
+      "usage": "소식 페이지 제목 배경 · 밝은 HTML 글자 오버레이",
+      "width": 2520,
+      "height": 1080,
+      "size_bytes": 298984,
+      "prompt": "Use case: stylized-concept. Create one very wide horizontal 21:9 title-free decorative header background for a Korean production company's news and production notes. Monochrome macro study of deep charcoal-black ink wash soaking into blackened hanji. Leave the entire left 60 percent, including center-left from top to bottom, evenly very dark #17181c with subtle low-contrast paper grain, for white HTML heading text. The entire canvas stays dark. Concentrate a gently curving, barely illuminated band of layered ink feathering and compressed gray fibers on the right quarter, evoking an unfinished brushstroke, almost topographic. No pale or white areas, no hard central dividing line, no shine, no flare. Make the right detail fully inside the central horizontal band to survive a shallow panoramic crop. No red for this image. Use a coherent Korean ink-on-hanji editorial art direction: sumi ink #17181c and warm fiber paper #f4f3f0 dominate, with only a tiny mineral cinnabar #a62b22 accent if specified. Visible authentic ink absorption, dry-brush edges and tonal gradation. Full-bleed single still image, sophisticated art-house print finish, no framing device. Absolutely no typography, glyphs, seals, signatures, titles, marks, brand logos, watermarks, real people or recognizable faces, theatrical stage, curtains or spotlights.",
+      "model": "OpenAI ImageGen (Codex 내장, 세부 모델 ID 미제공)",
+      "license_note": "스튜디오그라운드 홈페이지용으로 새로 생성한 AI 이미지. 생성에 외부 이미지나 원작 삽화를 사용하지 않았습니다. 출력물 이용은 적용되는 OpenAI 약관을 따릅니다.",
+      "terms_url": "https://openai.com/policies/terms-of-use/#content"
+    }
+  ]
+}
