@@ -236,4 +236,135 @@
     }
     log(`올림 · 영상 「${esc(title)}」 ${linkList(urls)}`);
   }));
+
+  // ---------- creative lab members ----------
+  // Each member is <article class="person…" data-person="id" [hidden]> in lab.html, en/lab.html and ja/lab.html.
+  const LAB = [['lab.html', '한국어'], ['en/lab.html', 'English'], ['ja/lab.html', '日本語']];
+  let labFiles = null; // { path: { sha, text } }
+  let labPeople = [];  // [{ id, name, hidden, langs: { path: { work, bio, works[] } } }]
+  const articleRe = (id) => new RegExp(`<article class="person[^"]*" data-person="${id}"[^>]*>[\\s\\S]*?<\\/article>`);
+
+  function readMembers(path, text) {
+    const doc = new DOMParser().parseFromString(text, 'text/html');
+    return [...doc.querySelectorAll('article[data-person]')].map((a) => ({
+      id: a.dataset.person,
+      hidden: a.hasAttribute('hidden'),
+      name: (a.querySelector('h3') && a.querySelector('h3').childNodes[0].textContent.trim()) || a.dataset.person,
+      work: a.querySelector('.person-work') ? a.querySelector('.person-work').textContent.trim() : null,
+      bio: a.querySelector('.person-bio') ? a.querySelector('.person-bio').textContent.trim() : '',
+      works: [...a.querySelectorAll('.person-works li')].map((li) => li.textContent.trim()),
+    }));
+  }
+
+  function field(label, value, onInput, rows) {
+    const wrap = document.createElement('label');
+    wrap.textContent = label;
+    const t = document.createElement('textarea');
+    t.rows = rows || 2; t.value = value;
+    t.addEventListener('input', () => { t.classList.toggle('changed', t.value !== value); onInput(t.value); });
+    wrap.append(t);
+    return wrap;
+  }
+
+
+  // Filmography: one row per work, each with 빼기, plus 작품 추가 at the end.
+  function worksEditor(L) {
+    if (!L.worksNew) L.worksNew = L.works.slice();
+    const wrap = document.createElement('div'); wrap.className = 'works-ed';
+    const head = document.createElement('p'); head.className = 'works-head'; head.textContent = '필모그래피';
+    const rows = document.createElement('div'); rows.className = 'works-rows';
+    const mark = () => wrap.classList.toggle('changed', L.worksNew.join('\n') !== L.works.join('\n'));
+    const draw = () => {
+      rows.textContent = '';
+      L.worksNew.forEach((w, i) => {
+        const r = document.createElement('div'); r.className = 'works-row';
+        const inp = document.createElement('input'); inp.value = w; inp.setAttribute('aria-label', `필모그래피 ${i + 1}`);
+        inp.addEventListener('input', () => { L.worksNew[i] = inp.value; mark(); });
+        const up = document.createElement('button'); up.type = 'button'; up.className = 'ghost'; up.textContent = '↑'; up.setAttribute('aria-label', '위로'); up.disabled = i === 0;
+        up.addEventListener('click', () => { [L.worksNew[i - 1], L.worksNew[i]] = [L.worksNew[i], L.worksNew[i - 1]]; draw(); mark(); });
+        const del = document.createElement('button'); del.type = 'button'; del.className = 'ghost'; del.textContent = '빼기';
+        del.addEventListener('click', () => { L.worksNew.splice(i, 1); draw(); mark(); });
+        r.append(inp, up, del); rows.append(r);
+      });
+    };
+    const add = document.createElement('button'); add.type = 'button'; add.textContent = '+ 작품 추가';
+    add.addEventListener('click', () => { L.worksNew.push(''); draw(); mark(); rows.lastChild && rows.lastChild.querySelector('input').focus(); });
+    draw();
+    wrap.append(head, rows, add);
+    return wrap;
+  }
+
+  function renderLab() {
+    const list = $('lab-list'); list.textContent = '';
+    labPeople.forEach((p) => {
+      const card = document.createElement('div');
+      card.className = 'lab-card' + (p.hidden ? ' is-hidden' : '');
+      const top = document.createElement('div'); top.className = 'lab-top';
+      const name = document.createElement('span'); name.className = 'lab-name'; name.textContent = p.name;
+      const id = document.createElement('small'); id.textContent = p.id; name.append(id);
+      const hide = document.createElement('label'); hide.className = 'lab-hide';
+      const box = document.createElement('input'); box.type = 'checkbox'; box.checked = p.hidden;
+      box.addEventListener('change', () => { p.hidden = box.checked; card.classList.toggle('is-hidden', box.checked); });
+      hide.append(box, document.createTextNode('사이트에서 숨기기'));
+      top.append(name, hide); card.append(top);
+      LAB.forEach(([path, langName]) => {
+        const L = p.langs[path]; if (!L) return;
+        const d = document.createElement('details');
+        const s = document.createElement('summary'); s.textContent = `${langName} 문구 고치기`; d.append(s);
+        if (L.work !== null) d.append(field('대표작 표기', L.work, (v) => { L.workNew = v; }, 1));
+        d.append(field('소개', L.bio, (v) => { L.bioNew = v; }, 2));
+        d.append(worksEditor(L));
+        card.append(d);
+      });
+      list.append(card);
+    });
+    $('lab-save').hidden = false;
+  }
+
+  $('lab-load').addEventListener('click', () => run($('lab-load'), async () => {
+    say($('lab-state'), '불러오는 중…');
+    labFiles = {}; const byId = {};
+    for (const [path] of LAB) {
+      const f = await getFile(path); labFiles[path] = f;
+      readMembers(path, f.text).forEach((m) => {
+        const p = byId[m.id] || (byId[m.id] = { id: m.id, name: m.name, hidden: m.hidden, hidden0: m.hidden, langs: {} });
+        if (path === 'lab.html') p.name = m.name;
+        p.langs[path] = { work: m.work, bio: m.bio, works: m.works };
+      });
+    }
+    labPeople = Object.values(byId);
+    renderLab();
+    say($('lab-state'), `창작진 ${labPeople.length}명을 불러왔습니다. 고친 칸은 빨갛게 표시됩니다.`, 'ok');
+  }));
+
+  function patchArticle(art, p, L) {
+    let a = art.replace(/(<article class="person[^"]*" data-person="[^"]+")( hidden)?>/, (m, head) => `${head}${p.hidden ? ' hidden' : ''}>`);
+    if (L) {
+      if (L.workNew !== undefined && L.workNew !== L.work) a = a.replace(/(<p class="person-work">)[\s\S]*?(<\/p>)/, `$1${esc(L.workNew)}$2`);
+      if (L.bioNew !== undefined && L.bioNew !== L.bio) a = a.replace(/(<p class="person-bio">)[\s\S]*?(<\/p>)/, `$1${esc(L.bioNew)}$2`);
+      const W = (L.worksNew || []).map((x) => x.trim()).filter(Boolean);
+      if (L.worksNew && W.join('\n') !== L.works.join('\n')) a = a.replace(/(<ul class="person-works">)[\s\S]*?(<\/ul>)/, `$1${W.map((w) => `<li>${esc(w)}</li>`).join('')}$2`);
+    }
+    return a;
+  }
+
+  $('lab-save').addEventListener('click', () => run($('lab-save'), async () => {
+    if (!labFiles) throw new Error('먼저 창작진을 불러오세요.');
+    const urls = [], names = [];
+    for (const [path] of LAB) {
+      const fresh = await getFile(path); // re-read so a change made elsewhere is not overwritten
+      let text = fresh.text;
+      labPeople.forEach((p) => {
+        const re = articleRe(p.id);
+        const m = text.match(re); if (!m) return;
+        const next = patchArticle(m[0], p, p.langs[path]);
+        if (next !== m[0]) { text = text.replace(m[0], next); if (!names.includes(p.name)) names.push(p.name); }
+      });
+      if (text !== fresh.text) urls.push(await putFile(path, text, fresh.sha, `크리에이티브 랩 수정: ${names.join(', ')}`));
+    }
+    if (!urls.length) throw new Error('바뀐 내용이 없습니다.');
+    log(`올림 · 크리에이티브 랩 「${esc(names.join(', '))}」 ${linkList(urls)}`);
+    say($('lab-state'), '올렸습니다. 1~2분 뒤 사이트에 보입니다. 다시 고치려면 불러오기를 한 번 더 누르세요.', 'ok');
+    labFiles = null; $('lab-save').hidden = true; $('lab-list').textContent = '';
+  }));
 })();

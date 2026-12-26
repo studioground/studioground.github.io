@@ -16,7 +16,7 @@
 <main class="adm">
   <header class="adm-head">
     <img src="assets/logo-ink.png" alt="스튜디오그라운드" width="111" height="38">
-    <p class="adm-tag">운영자 · 링크 등록</p>
+    <p class="adm-tag">운영자 · 링크 등록 · 창작진 관리</p>
   </header>
 
   <section class="box" id="token-box">
@@ -83,6 +83,14 @@
     <button id="y-publish" type="button" class="solid">사이트에 올리기</button>
   </section>
 
+  <section class="box" id="lab-box">
+    <h2>크리에이티브 랩 창작진</h2>
+    <p class="hint">창작진 소개와 필모그래피를 고치거나, 사이트에서 숨길 수 있습니다. 숨기면 한국어·영어·일본어 페이지에서 모두 빠집니다.</p>
+    <button id="lab-load" type="button">창작진 불러오기</button>
+    <div id="lab-list" class="lab-list"></div>
+    <button id="lab-save" type="button" class="solid" hidden>바뀐 내용 사이트에 올리기</button>
+    <p id="lab-state" class="state" role="status"></p>
+  </section>
   <section class="box">
     <h2>기록</h2>
     <ol id="log" class="log"></ol>
