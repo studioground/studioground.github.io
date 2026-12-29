@@ -449,3 +449,43 @@ ul { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 520px) { .person--poster { grid-template-columns: 1fr; } }
 /* creative lab: a member hidden from the admin page */
 .person[hidden] { display: none !important; }
+
+/* 메인 첫 화면: 책·스크린·무대를 걷는 이야기 도깨비 (2026-12-30) */
+.walk-hero { background: #1c1a17; color: #f3e8d4; }
+.walk-hero .wrap { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(40px, 6vw, 100px); align-items: center; padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(48px, 6vw, 80px); }
+.walk-title { font-family: var(--serif); font-weight: 900; font-size: clamp(40px, 4.2vw, 60px); line-height: 1.18; letter-spacing: 0; }
+.walk-title .opt { margin-left: .04em; }
+.walk-title .dot, .walk-en span, .walk-line { color: #e9b443; }
+.walk-en { margin-top: 14px; font-family: 'Libre Caslon Text', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.4; font-variant-ligatures: none; }
+.walk-sub { margin-top: 28px; font-size: 14.5px; line-height: 1.85; word-break: keep-all; }
+.walk-links { display: flex; flex-wrap: wrap; gap: 26px; margin-top: 26px; }
+.walk-links a { padding: 6px 0 4px; border-bottom: 1.5px solid currentColor; color: inherit; font-size: 14px; font-weight: 700; text-decoration: none; transition: color .2s; }
+.walk-links a:hover { color: #e9b443; }
+.walk-line { width: 260px; max-width: 100%; margin-top: 40px; padding-top: 14px; border-top: 2px solid #e9b443; font-family: var(--serif); font-weight: 700; font-size: 15px; }
+.walk-scenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.walk-scenes figure { margin: 0; }
+.walk-scenes img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 2; }
+.walk-scenes figcaption { display: flex; align-items: baseline; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #e7b443; font-family: var(--serif); font-weight: 700; font-size: 14px; }
+.walk-scenes figure:nth-child(2) figcaption { border-color: #8fb4d6; }
+.walk-scenes figure:nth-child(3) figcaption { border-color: #c0412c; }
+.walk-scenes figcaption span { font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: .12em; }
+.walk-hero a:focus-visible, .walk-scenes:focus-visible { outline: 2px solid #e9b443; outline-offset: 4px; }
+@media (max-width: 860px) {
+  .walk-hero .wrap { display: block; padding-top: 24px; padding-bottom: 28px; }
+  .walk-title { font-size: clamp(34px, 9.3vw, 52px); }
+  .walk-en { margin-top: 10px; font-size: 18px; }
+  .walk-sub { margin-top: 14px; font-size: 13.5px; }
+  .walk-links { margin-top: 12px; }
+  .walk-line { margin-top: 16px; padding-top: 10px; }
+  .walk-scenes { display: flex; margin: 18px calc(var(--pad) * -1) 0; padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; }
+  .walk-scenes::-webkit-scrollbar { display: none; }
+  .walk-scenes figure { flex: 0 0 46%; max-width: 280px; scroll-snap-align: start; }
+}
+@media (max-width: 400px) { .walk-sub br { display: none; } }
+/* 영·일 첫 화면: 확정된 영문 카피를 제목으로 */
+.walk-title--en { font-family: 'Libre Caslon Text', Georgia, serif; font-weight: 400; letter-spacing: -.02em; font-variant-ligatures: none; }
+.walk-title--en .em { font-style: italic; color: #e9b443; }
+.lang-en .walk-en { font-size: 20px; }
+.walk-en--ja { font-family: var(--serif); font-style: normal; font-weight: 700; font-size: 20px; }
+.lang-en .walk-sub, .lang-ja .walk-sub { word-break: normal; }
+@media (max-width: 860px) { .lang-en .walk-en, .walk-en--ja { font-size: 16px; } }
