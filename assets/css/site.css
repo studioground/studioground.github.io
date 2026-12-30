@@ -521,3 +521,20 @@ ul { margin: 0; padding: 0; list-style: none; }
   .shelf-home .shelf-plank { width: 760px; margin: -92px 0 0 -12px; }
   .shelf-home .shelf-note { margin: 4px 0 0; padding: 0; color: var(--ink); font-size: 14px; line-height: 1.7; }
 }
+/* 녹색 안: 달 아래 초록 언덕. 주인공이 걷는 길 앞에 책이 선다 */
+.shelf-home--hills { padding-top: 0; padding-bottom: 30px; background: #212e27; color: #f4e3c0; }
+.shelf-home--hills::before { content: ''; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1920 / 920; background: linear-gradient(rgba(33, 46, 39, 0) 84%, #212e27 100%), url(../img/shelf/hills.webp) 0 0 / 100% 100%; }
+.shelf-home--hills .sec-head { min-height: calc(41.2vw + 4px); padding-top: 92px; }
+.shelf-home--hills .h2, .shelf-home--hills .sec-head .more { color: #f4e3c0; }
+.shelf-home--hills .shelf-walker { display: none; }
+.shelf-home--hills .cover:last-child { aspect-ratio: .7; }
+.shelf-home--hills .shelf-plank { background-image: url(../img/shelf/ground-hanji.webp); }
+.shelf-home--hills .shelf-note { color: #211d19; }
+.shelf-home--hills .c-ink { background: #5f8466; }
+.shelf-home--hills .c-olive, .shelf-home--hills .cover:hover.c-olive { background: #e9ba50; color: #211d19; }
+.shelf-home--hills .c-olive .cover-stroke { filter: brightness(0) opacity(.88); }
+@media (max-width: 860px) {
+  .shelf-home--hills::before { aspect-ratio: auto; height: 370px; background-size: 100% 100%, auto 370px; background-position: 0 0, 86% 0; }
+  .shelf-home--hills .sec-head { min-height: 320px; padding-top: 44px; }
+  .shelf-home--hills .shelf-note { color: #f4e3c0; }
+}
