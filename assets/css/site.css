@@ -498,8 +498,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .home .more { padding: 4px 0; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 0; }
 .home .sec .more:hover { background: none; color: var(--seal); border-color: currentColor; }
 /* 서가: 작품 소개 자리만 노란 단색으로 구분 (서가 페이지는 초록) */
-.home .shelf-home { padding: clamp(44px, 4.8vw, 68px) 0; background: #e9ba50; }
-.home .shelf-home + .sec { padding-top: clamp(52px, 6.2vw, 88px); }
+.home .sec.shelf-home { padding: clamp(40px, 4.4vw, 62px) 0; background: #e9ba50; }
+.home .sec.shelf-home + .sec { padding-top: clamp(52px, 6.2vw, 88px); }
 .home .shelf-home .sec-head { padding-top: 0; border-top: 0; }
 .home .sec.shelf-home .more:hover { color: #7d2b1d; }
 .shelf-row { border-bottom: 1.5px solid var(--ink); }
