@@ -497,17 +497,21 @@ ul { margin: 0; padding: 0; list-style: none; }
 .home .sec-head .h2 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(25px, 2.5vw, 36px); line-height: 1.3; letter-spacing: -.01em; }
 .home .more { padding: 4px 0; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 0; }
 .home .sec .more:hover { background: none; color: var(--seal); border-color: currentColor; }
-/* 서가 */
+/* 서가: 작품 소개 자리만 노란 단색으로 구분 (서가 페이지는 초록) */
+.home .shelf-home { padding: clamp(44px, 4.8vw, 68px) 0; background: #e9ba50; }
+.home .shelf-home + .sec { padding-top: clamp(52px, 6.2vw, 88px); }
+.home .shelf-home .sec-head { padding-top: 0; border-top: 0; }
+.home .sec.shelf-home .more:hover { color: #7d2b1d; }
 .shelf-row { border-bottom: 1.5px solid var(--ink); }
 .shelf-home .covers { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px; align-items: end; }
-.shelf-home .cover { aspect-ratio: .7; border-radius: 0; background: #e9ba50; color: var(--ink); box-shadow: none; }
+.shelf-home .cover { aspect-ratio: .7; border-radius: 0; background: #f6e8cb; color: var(--ink); box-shadow: none; }
 .shelf-home .cover:hover { transform: none; box-shadow: none; color: var(--ink); }
 .shelf-home .cover:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .shelf-home .cover img:not(.cover-stroke) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .shelf-home .cover-stroke { position: absolute; left: 15%; top: 14%; width: 66%; height: 38%; object-fit: contain; }
 .shelf-home .cover-title { left: 12%; right: 6%; bottom: 8%; font-weight: 900; font-size: clamp(13px, 1.3vw, 18px); line-height: 1.4; }
 html[lang="en"] .shelf-home .cover-title { font-size: clamp(11px, 1.15vw, 16px); }
-.shelf-home .shelf-note { margin: 16px 0 0; font-family: var(--sans); font-size: 14px; letter-spacing: 0; line-height: 1.7; color: var(--muted); }
+.shelf-home .shelf-note { margin: 16px 0 0; font-family: var(--sans); font-size: 14px; letter-spacing: 0; line-height: 1.7; color: var(--ink); }
 /* 영감 */
 .home .feature { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); min-height: 0; align-items: center; }
 .home .feature-media { min-height: 0; aspect-ratio: 16 / 9; }
