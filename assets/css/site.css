@@ -528,3 +528,35 @@ html[lang="en"] .shelf-home .cover-title { font-size: 18px; line-height: 1.25; }
   .shelf-home .shelf-note { margin: 4px 0 0; padding: 0; color: #f4e3c0; font-size: 14px; line-height: 1.7; }
 }
 @media (min-width: 600px) and (max-width: 860px) { .shelf-home::before { background: linear-gradient(rgba(33, 46, 39, 0) 84%, #212e27 100%), url(../img/shelf/hills.webp) 100% 0 / max(100%, 772px) auto no-repeat #2c3f3d; } }
+
+/* 서가 페이지: 메인 서가와 같은 언덕. 책이 크게 앞으로 나와 로고 '드'의 획(땅) 위에 선다 */
+.shelf-page { position: relative; overflow: hidden; background: #212e27; color: #f4e3c0; }
+.shelf-page::before { content: ''; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1920 / 920; background: linear-gradient(rgba(33, 46, 39, 0) 84%, #212e27 100%), url(../img/shelf/hills.webp) 0 0 / 100% 100%; }
+.shelf-page .wrap { position: relative; }
+.shelf-page-head { height: 25vw; padding-top: 72px; }
+.shelf-page-head h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 6vw, 88px); line-height: 1.15; }
+.shelf-page-head p { margin-top: 14px; font-size: 17px; line-height: 1.6; }
+.tome { position: relative; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 0 64px; align-items: end; padding-bottom: 170px; }
+.tome + .tome { padding-top: 40px; }
+.tome .cover { z-index: 1; aspect-ratio: .7; border-radius: 0; border-left: 14px solid #211d19; background: #211d19; box-shadow: 4px 0 0 #f4e3c0, 5px 0 0 #211d19, 9px 0 0 #f4e3c0, 10px 0 0 #211d19, 14px 0 0 #f4e3c0, 16px 0 0 #211d19; }
+.tome .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tome-text { position: relative; z-index: 1; padding-bottom: 72px; }
+.tome-kind { font-size: 15px; font-weight: 700; color: #e9ba50; }
+.tome h2 { margin-top: 10px; font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 3.1vw, 46px); line-height: 1.3; word-break: keep-all; text-wrap: balance; }
+.tome-text p:not(.tome-kind) { max-width: 38em; margin-top: 12px; font-size: 16px; line-height: 1.75; }
+.tome .btns { margin-top: 24px; }
+.tome .btn, .tome .btn:hover { border-color: #f4e3c0; color: #f4e3c0; background: none; }
+.tome .btn--solid, .tome .btn--solid:hover { background: #f4e3c0; color: #211d19; }
+.tome .btn:hover { border-color: #e9ba50; color: #e9ba50; } .tome .btn--solid:hover { background: #e9ba50; color: #211d19; }
+.tome-ground { position: absolute; left: -4.7%; bottom: 170px; width: 119%; aspect-ratio: 1400 / 306; transform: translateY(44%); background: url(../img/shelf/ground-hanji.webp) 0 0 / 100% 100% no-repeat; }
+@media (max-width: 860px) {
+  .shelf-page::before { aspect-ratio: auto; height: 370px; background: linear-gradient(rgba(33, 46, 39, 0) 84%, #212e27 100%), url(../img/shelf/hills-sm.webp) 68% 0 / auto 370px #2c3f3d; }
+  .shelf-page-head { height: 340px; padding-top: 40px; }
+  .shelf-page-head p { max-width: 130px; margin-top: 8px; font-size: 13px; }
+  .tome, .tome + .tome { display: block; padding: 0 0 56px; }
+  .tome .cover { width: 200px; }
+  .tome-ground { left: -12px; top: 286px; bottom: auto; width: 760px; transform: translateY(-88px); }
+  .tome-text { padding: 82px 0 0; }
+  .tome-text p:not(.tome-kind) { font-size: 15px; }
+}
+@media (min-width: 600px) and (max-width: 860px) { .shelf-page::before { background: linear-gradient(rgba(33, 46, 39, 0) 84%, #212e27 100%), url(../img/shelf/hills.webp) 100% 0 / max(100%, 772px) auto no-repeat #2c3f3d; } }
