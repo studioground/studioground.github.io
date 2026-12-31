@@ -490,75 +490,67 @@ ul { margin: 0; padding: 0; list-style: none; }
 .lang-en .walk-sub, .lang-ja .walk-sub { word-break: normal; }
 @media (max-width: 860px) { .lang-en .walk-en, .walk-en--ja { font-size: 16px; } }
 
-/* 메인 서가: 시그니처 책 장면의 노란 종이. 주인공이 책 위를 걷고, 책은 로고 '드'의 마지막 획(땅) 위에 선다. 제목·인물은 첫 화면보다 작게. 표지 그림은 로고의 붓획 */
-.shelf-home { position: relative; overflow: hidden; padding: 60px 0 30px; background: #e9ba50 url(../img/shelf/paper.jpg) 0 0 / 1120px; color: #211d19; }
+/* 서가 공통 원칙: 바탕은 결 없는 단색, 선 하나, 주인공 하나. 색은 실제 포스터에만 */
+.shelf-home { padding: 64px 0 56px; background: #e9ba50; color: #211d19; }
 .shelf-home .wrap { position: relative; }
-.shelf-home .sec-head { display: block; position: relative; min-height: max(15.6vw, 190px); margin: 0; padding: 0; border: 0; }
-.shelf-home .h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 3vw, 42px); line-height: 1.15; letter-spacing: 0; color: #211d19; }
-.shelf-walker { position: absolute; right: 9.6%; bottom: 0; width: 15.6%; height: auto; margin-bottom: -.78%; pointer-events: none; }
-.shelf-home--5 .shelf-walker { right: 28.6%; }
-.shelf-home .sec-head .more { display: inline-block; margin-top: 12px; padding: 6px 0 4px; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; background: none; font-family: var(--sans); font-size: 15px; font-weight: 700; letter-spacing: 0; color: #211d19; }
-.shelf-home .covers { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 24px; align-items: end; padding-right: 9px; }
-.shelf-home .covers--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.shelf-home .cover { aspect-ratio: .7; border-radius: 0; border-left: 8px solid #211d19; background-color: #211d19; box-shadow: 3px 0 0 #f4e3c0, 4px 0 0 #211d19, 7px 0 0 #f4e3c0, 9px 0 0 #211d19; }
-.shelf-home .cover:last-child { aspect-ratio: .672; }
-.shelf-home .cover:hover { transform: none; box-shadow: 3px 0 0 #f4e3c0, 4px 0 0 #211d19, 7px 0 0 #f4e3c0, 9px 0 0 #211d19; }
-.shelf-home .cover:focus-visible { outline: 3px solid #b93a27; outline-offset: 3px; }
+.shelf-home .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin: 0 0 40px; padding: 0; border: 0; }
+.shelf-home .h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 3vw, 42px); line-height: 1.2; letter-spacing: 0; }
+.shelf-home .more { padding: 6px 0 4px; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; background: none; font-family: var(--sans); font-size: 15px; font-weight: 700; letter-spacing: 0; color: inherit; }
+.shelf-home .more:hover { background: none; color: #7d2b1d; }
+.shelf-row { position: relative; border-bottom: 2px solid #211d19; }
+.shelf-home .covers { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px; align-items: end; margin-right: 18.6%; }
+.shelf-home .cover { aspect-ratio: .7; border-radius: 0; background: #f6e8cb; color: #211d19; box-shadow: none; }
+.shelf-home .cover:hover { transform: none; box-shadow: none; color: #211d19; }
+.shelf-home .cover:focus-visible { outline: 3px solid #211d19; outline-offset: 3px; }
 .shelf-home .cover img:not(.cover-stroke) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.shelf-home .cover-stroke { position: absolute; left: 12%; top: 13%; width: 74%; height: 42%; object-fit: contain; transition: transform .5s var(--ease); }
+.shelf-home .cover-stroke { position: absolute; left: 14%; top: 13%; width: 68%; height: 38%; object-fit: contain; transition: transform .5s var(--ease); }
 .shelf-home .cover:hover .cover-stroke { transform: scale(1.06); }
-.shelf-home .cover-title { bottom: 8%; font-weight: 900; font-size: 19px; line-height: 1.35; }
-.shelf-home .c-ink, .shelf-home .c-ink:hover { background: #211d19; color: #f4e3c0; }
-.shelf-home .c-hanji, .shelf-home .c-hanji:hover { background: #f4e3c0; color: #211d19; }
-.shelf-home .c-sea, .shelf-home .c-sea:hover { background: #7fa9cd; color: #211d19; }
-.shelf-home .c-stage, .shelf-home .c-stage:hover { background: #b93a27; color: #f4e3c0; }
-.shelf-home .c-olive, .shelf-home .c-olive:hover { background: #3f5a4a; color: #f4e3c0; }
-.shelf-home .shelf-plank { position: relative; height: auto; width: 119%; aspect-ratio: 1400 / 306; margin: -14.4% 0 0 -4.7%; background: url(../img/shelf/ground-ink.webp) 0 0 / 100% 100% no-repeat; box-shadow: none; }
-.shelf-home .shelf-note { position: relative; z-index: 1; margin: -8.8% 0 0; padding-bottom: 5.4%; font-family: var(--sans); font-size: 15px; letter-spacing: 0; color: #f4e3c0; }
-html[lang="en"] .shelf-home .cover-title { font-size: 18px; line-height: 1.25; }
-@media (max-width: 1100px) and (min-width: 861px) { .shelf-home .cover-title, html[lang="en"] .shelf-home .cover-title { font-size: 1.45vw; } html[lang="en"] .shelf-home .cover-title { font-size: 1.25vw; } .shelf-home .shelf-note { font-size: 13px; } }
+.shelf-home .cover-title { left: 12%; right: 6%; bottom: 8%; font-weight: 900; font-size: clamp(12px, 1.15vw, 16px); line-height: 1.4; }
+html[lang="en"] .shelf-home .cover-title { font-size: clamp(10px, .95vw, 13.5px); }
+.shelf-walker { position: absolute; right: 0; bottom: 0; width: 16%; height: auto; pointer-events: none; }
+.shelf-home .shelf-note { margin: 18px 0 0; font-family: var(--sans); font-size: 15px; letter-spacing: 0; line-height: 1.7; color: inherit; }
 @media (max-width: 860px) {
-  .shelf-home { padding: 40px 0; }
-  .shelf-walker, .shelf-home--5 .shelf-walker { right: 4px; width: 140px; margin-bottom: -1px; }
-  .shelf-home .cover:last-child { aspect-ratio: .7; }
-  .shelf-home .sec-head { min-height: 150px; }
-  .shelf-home .covers, .shelf-home .covers--5 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 142px; gap: 0 20px; margin: 0 calc(var(--pad) * -1); padding: 0 calc(var(--pad) + 9px) 0 var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; }
+  .shelf-home { padding: 36px 0 40px; }
+  .shelf-home .sec-head { display: block; min-height: 132px; margin: 0; }
+  .shelf-home .more { display: inline-block; margin-top: 10px; }
+  .shelf-row { margin: 0 calc(var(--pad) * -1); }
+  .shelf-home .covers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 132px; gap: 14px; margin: 0; padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; }
   .shelf-home .covers::-webkit-scrollbar { display: none; }
   .shelf-home .cover { scroll-snap-align: start; }
-  .shelf-home .cover-title, html[lang="en"] .shelf-home .cover-title { font-size: 16px; }
-  html[lang="en"] .shelf-home .cover-title { font-size: 14px; letter-spacing: -.01em; }
-  .shelf-home .shelf-plank { width: 760px; margin: -92px 0 0 -12px; }
-  .shelf-home .shelf-note { margin: 4px 0 0; padding: 0; color: #211d19; font-size: 14px; line-height: 1.7; }
+  .shelf-home .cover-title { font-size: 15px; } html[lang="en"] .shelf-home .cover-title { font-size: 13px; }
+  .shelf-walker { right: 20px; bottom: 100%; width: 128px; }
+  .shelf-home .shelf-note { font-size: 14px; }
 }
 
-/* 서가 페이지: 메인 서가와 같은 언덕. 책이 크게 앞으로 나와 로고 '드'의 획(땅) 위에 선다 */
-.shelf-page { position: relative; overflow: hidden; background: #212e27; color: #f4e3c0; }
-.shelf-page::before { content: ''; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 2880 / 736; background: linear-gradient(rgba(33, 46, 39, 0) 84%, #212e27 100%), url(../img/shelf/hills-wide.webp) 0 0 / 100% 100%; }
-.shelf-page .wrap { position: relative; }
-.shelf-page-head { height: max(16.5vw, 190px); padding-top: 52px; }
-.shelf-page-head h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(32px, 3.8vw, 54px); line-height: 1.15; }
-.shelf-page-head p { margin-top: 14px; font-size: 17px; line-height: 1.6; }
-.tome { position: relative; display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 0 64px; align-items: end; padding-bottom: 170px; }
-.tome + .tome { padding-top: 40px; }
-.tome .cover { z-index: 1; aspect-ratio: .7; border-radius: 0; border-left: 14px solid #211d19; background: #211d19; box-shadow: 4px 0 0 #f4e3c0, 5px 0 0 #211d19, 9px 0 0 #f4e3c0, 10px 0 0 #211d19, 14px 0 0 #f4e3c0, 16px 0 0 #211d19; }
+/* 서가 페이지: 초록 두 톤과 달 하나 */
+.shelf-page { background: #264739; color: #f6e8cb; }
+.shelf-sky { position: relative; overflow: hidden; height: 340px; background: #4a6f57; }
+.shelf-sky::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 90px; background: url(../img/shelf/hill.svg) 0 0 / 100% 100% no-repeat; }
+.shelf-sky .wrap { position: relative; height: 100%; padding-top: 64px; }
+.shelf-sky h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(32px, 3.8vw, 54px); line-height: 1.2; }
+.shelf-sky p { margin-top: 10px; font-size: 17px; line-height: 1.6; }
+.shelf-sky .shelf-walker { z-index: 1; right: calc(var(--pad) + 40px); bottom: 50px; width: 200px; }
+.shelf-moon { position: absolute; right: var(--pad); bottom: 52px; width: 230px; height: 230px; border-radius: 50%; background: #f3dc9c; }
+.tomes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; padding-top: 48px; padding-bottom: 96px; }
+.tome { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 32px; align-items: end; }
+.tome .cover { aspect-ratio: .7; border-radius: 0; background: none; box-shadow: none; }
 .tome .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.tome-text { position: relative; z-index: 1; padding-bottom: 72px; }
-.tome-kind { font-size: 15px; font-weight: 700; color: #e9ba50; }
-.tome h2 { margin-top: 10px; font-family: var(--serif); font-weight: 900; font-size: clamp(26px, 2.7vw, 38px); line-height: 1.35; word-break: keep-all; text-wrap: balance; }
-.tome-text p:not(.tome-kind) { max-width: 38em; margin-top: 12px; font-size: 16px; line-height: 1.75; }
-.tome .btns { margin-top: 24px; }
-.tome .btn, .tome .btn:hover { border-color: #f4e3c0; color: #f4e3c0; background: none; }
-.tome .btn--solid, .tome .btn--solid:hover { background: #f4e3c0; color: #211d19; }
-.tome .btn:hover { border-color: #e9ba50; color: #e9ba50; } .tome .btn--solid:hover { background: #e9ba50; color: #211d19; }
-.tome-ground { position: absolute; left: -4.7%; bottom: 170px; width: 119%; aspect-ratio: 1400 / 306; transform: translateY(44%); background: url(../img/shelf/ground-hanji.webp) 0 0 / 100% 100% no-repeat; }
+.tome-kind { font-size: 14px; font-weight: 700; color: #f3dc9c; }
+.tome h2 { margin-top: 8px; font-family: var(--serif); font-weight: 900; font-size: clamp(22px, 2vw, 28px); line-height: 1.4; word-break: keep-all; text-wrap: balance; }
+.tome-text p:not(.tome-kind) { margin-top: 10px; font-size: 15px; line-height: 1.7; }
+.tome .btns { margin-top: 18px; }
+.tome .btn, .tome .btn:hover { border-color: #f6e8cb; color: #f6e8cb; background: none; }
+.tome .btn--solid, .tome .btn--solid:hover { background: #f6e8cb; color: #211d19; }
+html[lang="ja"] .tome h2, html[lang="ja"] .shelf-sky p { word-break: auto-phrase; }
+@media (max-width: 1100px) { .tomes { grid-template-columns: 1fr; } }
 @media (max-width: 860px) {
-  .shelf-page::before { aspect-ratio: auto; height: 270px; background: linear-gradient(rgba(33, 46, 39, 0) 84%, #212e27 100%), url(../img/shelf/hills-wide.webp) 100% 0 / auto 270px; }
-  .shelf-page-head { height: 252px; padding-top: 32px; }
-  .shelf-page-head p { max-width: 130px; margin-top: 8px; font-size: 13px; }
-  .tome, .tome + .tome { display: block; padding: 0 0 56px; }
-  .tome .cover { width: 200px; }
-  .tome-ground { left: -12px; top: 286px; bottom: auto; width: 760px; transform: translateY(-88px); }
-  .tome-text { padding: 82px 0 0; }
-  .tome-text p:not(.tome-kind) { font-size: 15px; }
+  .shelf-sky { height: 260px; } .shelf-sky::after { height: 56px; }
+  .shelf-sky .wrap { padding-top: 32px; }
+  .shelf-sky p { max-width: 140px; font-size: 14px; }
+  .shelf-moon { right: 20px; bottom: 33px; width: 150px; height: 150px; }
+  .shelf-sky .shelf-walker { right: 32px; bottom: 31px; width: 138px; }
+  .tomes { gap: 44px; padding-top: 28px; padding-bottom: 64px; }
+  .tome { grid-template-columns: 128px minmax(0, 1fr); gap: 18px; align-items: start; }
+  .tome .btn { padding-left: 16px; padding-right: 16px; font-size: 14px; }
+  .tome h2 { font-size: 20px; }
 }
-html[lang="ja"] .tome h2, html[lang="ja"] .shelf-page-head p { word-break: auto-phrase; }
