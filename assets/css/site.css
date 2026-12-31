@@ -490,41 +490,89 @@ ul { margin: 0; padding: 0; list-style: none; }
 .lang-en .walk-sub, .lang-ja .walk-sub { word-break: normal; }
 @media (max-width: 860px) { .lang-en .walk-en, .walk-en--ja { font-size: 16px; } }
 
-/* 메인 서가: 달 아래 초록 언덕. 주인공이 걷는 길 앞에, 책이 로고 '드'의 마지막 획(땅) 위에 선다. 표지 그림은 로고의 붓획 */
-.shelf-home { position: relative; overflow: hidden; padding: 0 0 30px; background: #212e27; color: #f4e3c0; }
-.shelf-home::before { content: ''; position: absolute; left: 0; right: 0; top: 0; aspect-ratio: 1920 / 920; background: linear-gradient(rgba(33, 46, 39, 0) 84%, #212e27 100%), url(../img/shelf/hills.webp) 0 0 / 100% 100%; }
-.shelf-home .wrap { position: relative; }
-.shelf-home .sec-head { display: block; min-height: calc(41.2vw + 4px); margin: 0; padding: 92px 0 0; border: 0; }
-.shelf-home .h2 { font-family: var(--serif); font-weight: 900; font-size: clamp(44px, 6vw, 88px); line-height: 1.15; letter-spacing: 0; color: #f4e3c0; }
-.shelf-home .sec-head .more { display: inline-block; margin-top: 18px; padding: 6px 0 4px; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; background: none; font-family: var(--sans); font-size: 15px; font-weight: 700; letter-spacing: 0; color: #f4e3c0; }
-.shelf-home .covers { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0 24px; align-items: end; padding-right: 9px; }
-.shelf-home .covers--5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-.shelf-home .cover { aspect-ratio: .7; border-radius: 0; border-left: 8px solid #211d19; background-color: #211d19; box-shadow: 3px 0 0 #f4e3c0, 4px 0 0 #211d19, 7px 0 0 #f4e3c0, 9px 0 0 #211d19; }
-.shelf-home .cover:hover { transform: none; box-shadow: 3px 0 0 #f4e3c0, 4px 0 0 #211d19, 7px 0 0 #f4e3c0, 9px 0 0 #211d19; }
-.shelf-home .cover:focus-visible { outline: 3px solid #e9ba50; outline-offset: 3px; }
+/* 메인: 그림과 색은 배너에만. 배너 아래는 종이색 한 가지 바탕, 같은 제목, 같은 간격 */
+.home .sec { padding: clamp(52px, 6.2vw, 88px) 0; background: none; color: var(--ink); }
+.home .sec + .sec { padding-top: 0; }
+.home .sec-head { align-items: baseline; margin-bottom: clamp(22px, 2.6vw, 36px); padding-top: 20px; border-top: 1px solid var(--ink); }
+.home .sec-head .h2 { margin: 0; font-family: var(--serif); font-weight: 900; font-size: clamp(25px, 2.5vw, 36px); line-height: 1.3; letter-spacing: -.01em; }
+.home .more { padding: 4px 0; border: 0; border-bottom: 1.5px solid currentColor; border-radius: 0; font-family: var(--sans); font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.home .sec .more:hover { background: none; color: var(--seal); border-color: currentColor; }
+/* 서가: 작품 소개 자리만 노란 단색으로 구분 (서가 페이지는 초록) */
+.home .sec.shelf-home { padding: clamp(40px, 4.4vw, 62px) 0; background: #e9ba50; }
+.home .sec.shelf-home + .sec { padding-top: clamp(52px, 6.2vw, 88px); }
+.home .shelf-home .sec-head { padding-top: 0; border-top: 0; }
+.home .sec.shelf-home .more:hover { color: #7d2b1d; }
+.shelf-row { border-bottom: 1.5px solid var(--ink); }
+.shelf-home .covers { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px; align-items: end; }
+.shelf-home .cover { aspect-ratio: .7; border-radius: 0; background: #f6e8cb; color: var(--ink); box-shadow: none; }
+.shelf-home .cover:hover { transform: none; box-shadow: none; color: var(--ink); }
+.shelf-home .cover:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .shelf-home .cover img:not(.cover-stroke) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.shelf-home .cover-stroke { position: absolute; left: 12%; top: 13%; width: 74%; height: 42%; object-fit: contain; transition: transform .5s var(--ease); }
-.shelf-home .cover:hover .cover-stroke { transform: scale(1.06); }
-.shelf-home .cover-title { bottom: 8%; font-weight: 900; font-size: 19px; line-height: 1.35; }
-.shelf-home .c-sage, .shelf-home .c-sage:hover { background: #5f8466; color: #f4e3c0; }
-.shelf-home .c-hanji, .shelf-home .c-hanji:hover { background: #f4e3c0; color: #211d19; }
-.shelf-home .c-sea, .shelf-home .c-sea:hover { background: #7fa9cd; color: #211d19; }
-.shelf-home .c-stage, .shelf-home .c-stage:hover { background: #b93a27; color: #f4e3c0; }
-.shelf-home .c-page, .shelf-home .c-page:hover { background: #e9ba50; color: #211d19; }
-.shelf-home .shelf-plank { position: relative; height: auto; width: 119%; aspect-ratio: 1400 / 306; margin: -14.4% 0 0 -4.7%; background: url(../img/shelf/ground-hanji.webp) 0 0 / 100% 100% no-repeat; box-shadow: none; }
-.shelf-home .shelf-note { position: relative; z-index: 1; margin: -8.8% 0 0; padding-bottom: 5.4%; font-family: var(--sans); font-size: 15px; letter-spacing: 0; color: #211d19; }
-html[lang="en"] .shelf-home .cover-title { font-size: 18px; line-height: 1.25; }
-@media (max-width: 1100px) and (min-width: 861px) { .shelf-home .cover-title, html[lang="en"] .shelf-home .cover-title { font-size: 1.45vw; } html[lang="en"] .shelf-home .cover-title { font-size: 1.25vw; } .shelf-home .shelf-note { font-size: 13px; } }
+.shelf-home .cover-stroke { position: absolute; left: 15%; top: 14%; width: 66%; height: 38%; object-fit: contain; }
+.shelf-home .cover-title { left: 12%; right: 6%; bottom: 8%; font-weight: 900; font-size: clamp(13px, 1.3vw, 18px); line-height: 1.4; }
+html[lang="en"] .shelf-home .cover-title { font-size: clamp(11px, 1.15vw, 16px); }
+.shelf-home .shelf-note { margin: 16px 0 0; font-family: var(--sans); font-size: 14px; letter-spacing: 0; line-height: 1.7; color: var(--ink); }
+/* 영감 */
+.home .feature { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); min-height: 0; align-items: center; }
+.home .feature-media { min-height: 0; aspect-ratio: 16 / 9; }
+.home .feature-body { padding: 0; gap: 14px; }
+.home .feature-body .h2 { font-size: clamp(32px, 3.6vw, 52px); }
+.home .home-kind { font-size: 14px; color: var(--muted); }
+.home .feature .lede { font-size: 16px; color: var(--ink); }
+.home .facts dt { font-family: var(--sans); font-size: 13px; letter-spacing: 0; color: var(--muted); } .home .facts dd { color: var(--ink); }
+/* 상영 */
+.home .yt .eyebrow { font-family: var(--sans); font-size: 13px; letter-spacing: 0; color: var(--muted); }
+.home .yt figcaption, .home .watch-about { color: var(--muted); }
+.home .yt figcaption strong, .home .watch-about dd { color: var(--ink); }
+.home .watch-about { border-color: var(--line); } .home .watch-about dt { font-family: var(--sans); font-size: 13px; letter-spacing: 0; }
+/* 비전 */
+.home .band { display: block; min-height: 0; background: none; color: var(--ink); }
+.home .band::after { display: none; }
+.home .band .wrap { padding-top: 0; padding-bottom: clamp(52px, 6.2vw, 88px); }
+.home .band .wrap::before { content: ''; display: block; margin-bottom: clamp(28px, 3.4vw, 48px); border-top: 1px solid var(--ink); }
+.home .band-quote { font-weight: 700; font-size: clamp(20px, 2.4vw, 34px); line-height: 1.6; letter-spacing: -.01em; }
+.home .band-quote span { color: inherit; }
+.home .band .btns { margin-top: 22px; }
+.home .band + .sec { padding-top: 0; }
+.home .band-quote { max-width: 1000px; }
+html[lang="en"] .home .watch-about dl { grid-template-columns: 84px 1fr; }
+/* 라인업 */
+.home .coming-card { min-height: 260px; border: 0; }
+.home .coming-card--paper { background: #e9e4d8; }
+.home .coming-card .eyebrow { font-family: var(--sans); font-size: 13px; letter-spacing: 0; color: inherit; opacity: .8; }
+.home .coming-card h3 { font-size: clamp(26px, 2.8vw, 38px); letter-spacing: -.01em; }
 @media (max-width: 860px) {
-  .shelf-home { padding-bottom: 40px; }
-  .shelf-home::before { aspect-ratio: auto; height: 370px; background: linear-gradient(rgba(33, 46, 39, 0) 84%, #212e27 100%), url(../img/shelf/hills-sm.webp) 68% 0 / auto 370px #2c3f3d; }
-  .shelf-home .sec-head { min-height: 320px; padding-top: 44px; }
-  .shelf-home .covers, .shelf-home .covers--5 { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 142px; gap: 0 20px; margin: 0 calc(var(--pad) * -1); padding: 0 calc(var(--pad) + 9px) 0 var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; }
+  .home .feature { grid-template-columns: 1fr; }
+  .shelf-row { margin: 0 calc(var(--pad) * -1); }
+  .shelf-home .covers { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 132px; gap: 14px; padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--pad); scrollbar-width: none; }
   .shelf-home .covers::-webkit-scrollbar { display: none; }
   .shelf-home .cover { scroll-snap-align: start; }
-  .shelf-home .cover-title, html[lang="en"] .shelf-home .cover-title { font-size: 16px; }
-  html[lang="en"] .shelf-home .cover-title { font-size: 14px; letter-spacing: -.01em; }
-  .shelf-home .shelf-plank { width: 760px; margin: -92px 0 0 -12px; }
-  .shelf-home .shelf-note { margin: 4px 0 0; padding: 0; color: #f4e3c0; font-size: 14px; line-height: 1.7; }
+  .shelf-home .cover-title { font-size: 16px; } html[lang="en"] .shelf-home .cover-title { font-size: 13px; }
 }
-@media (min-width: 600px) and (max-width: 860px) { .shelf-home::before { background: linear-gradient(rgba(33, 46, 39, 0) 84%, #212e27 100%), url(../img/shelf/hills.webp) 100% 0 / max(100%, 772px) auto no-repeat #2c3f3d; } }
+
+/* 서가 페이지: 달 언덕 그림은 맨 위 배너에만. 아래는 흰 바탕에 한 줄에 한 작품 */
+.shelf-page { background: #fff; color: var(--ink); }
+.shelf-sky { aspect-ratio: 2880 / 736; background: #2c4a40 url(../img/shelf/hills-wide.webp) 100% 50% / cover; color: #f6e8cb; }
+.shelf-sky .wrap { padding-top: clamp(30px, 3.6vw, 52px); }
+.shelf-sky h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(32px, 3.8vw, 54px); line-height: 1.2; }
+.shelf-sky p { margin-top: 10px; font-size: 17px; line-height: 1.6; }
+.tomes { padding-top: 24px; padding-bottom: 72px; }
+.tome { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 72px; align-items: center; padding: 56px 0; }
+.tome + .tome { border-top: 1px solid var(--ink); }
+.tome .cover { aspect-ratio: .7; border-radius: 0; background: none; box-shadow: none; }
+.tome .cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tome-kind { font-size: 15px; font-weight: 700; color: #2f6650; }
+.tome h2 { margin-top: 12px; font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.35; word-break: keep-all; text-wrap: balance; }
+.tome-text p:not(.tome-kind) { max-width: 36em; margin-top: 16px; font-size: 17px; line-height: 1.7; }
+.tome .btns { margin-top: 28px; }
+html[lang="ja"] .tome h2, html[lang="ja"] .shelf-sky p { word-break: auto-phrase; }
+@media (max-width: 860px) {
+  .shelf-sky { aspect-ratio: auto; height: 240px; background-size: auto 262px; background-position: 100% 60%; }
+  .shelf-sky p { max-width: 136px; font-size: 14px; }
+  .tomes { padding-top: 8px; padding-bottom: 40px; }
+  .tome { grid-template-columns: 128px minmax(0, 1fr); gap: 18px; align-items: start; padding: 32px 0; }
+  .tome-kind { font-size: 13px; }
+  .tome h2 { margin-top: 6px; font-size: 21px; }
+  .tome-text p:not(.tome-kind) { margin-top: 8px; font-size: 14.5px; }
+  .tome .btns { margin-top: 16px; } .tome .btn { padding: 11px 15px; font-size: 13.5px; }
+}
